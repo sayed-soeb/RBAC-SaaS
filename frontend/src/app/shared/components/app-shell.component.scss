@@ -1,0 +1,25 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  background:
+    radial-gradient(circle at top left, rgba(73, 197, 182, 0.18), transparent 30%),
+    linear-gradient(180deg, #eef3f9 0%, #f7f9fc 100%);
+}
+
+.shell__main {
+  padding: 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.shell__content {
+  min-height: calc(100vh - 110px);
+}
+
+@media (max-width: 960px) {
+  .shell {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+}

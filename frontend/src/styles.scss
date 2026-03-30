@@ -1,0 +1,116 @@
+@import '@angular/material/prebuilt-themes/azure-blue.css';
+
+:root {
+	--font-body: 'Manrope', sans-serif;
+	--font-display: 'Space Grotesk', sans-serif;
+	--color-bg: #f7f9fc;
+	--color-surface: rgba(255, 255, 255, 0.88);
+	--color-surface-strong: #ffffff;
+	--color-text: #112033;
+	--color-text-muted: #5f7186;
+	--color-border: rgba(20, 59, 107, 0.12);
+	--color-accent: #153b5d;
+	--color-accent-soft: #49c5b6;
+}
+
+body {
+	margin: 0;
+	min-height: 100vh;
+	font-family: var(--font-body);
+	color: var(--color-text);
+	background: var(--color-bg);
+}
+
+body.dark-theme {
+	--color-bg: #08121f;
+	--color-surface: rgba(14, 27, 43, 0.9);
+	--color-surface-strong: #10233b;
+	--color-text: #f2f6fb;
+	--color-text-muted: #a9b8c9;
+	--color-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+	box-sizing: border-box;
+}
+
+h1,
+h2,
+h3,
+h4 {
+	font-family: var(--font-display);
+	margin: 0;
+}
+
+.page {
+	display: grid;
+	gap: 1.5rem;
+}
+
+.page__header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 1rem;
+	flex-wrap: wrap;
+}
+
+.page__subtitle {
+	color: var(--color-text-muted);
+	margin-top: 0.35rem;
+}
+
+.glass-card {
+	background: var(--color-surface);
+	border: 1px solid var(--color-border);
+	border-radius: 24px;
+	padding: 1.25rem;
+	backdrop-filter: blur(10px);
+}
+
+.table-toolbar {
+	display: flex;
+	gap: 1rem;
+	justify-content: space-between;
+	align-items: center;
+	flex-wrap: wrap;
+}
+
+.table-responsive {
+	overflow-x: auto;
+}
+
+.full-width {
+	width: 100%;
+}
+
+.form-grid {
+	display: grid;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 1rem;
+}
+
+.actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.75rem;
+}
+
+.snackbar-success .mat-mdc-snack-bar-label {
+	color: #def7ec;
+}
+
+.snackbar-success {
+	--mdc-snackbar-container-color: #046c4e;
+}
+
+.snackbar-error {
+	--mdc-snackbar-container-color: #b42318;
+}
+
+@media (max-width: 768px) {
+	.form-grid {
+		grid-template-columns: 1fr;
+	}
+}
+/* You can add global styles to this file, and also import other style files */

@@ -1,0 +1,46 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h1>Permissions</h1>
+      <p class="page__subtitle">Define the atomic actions that power roles, guards, and conditional UI.</p>
+    </div>
+    @if (canCreate) {
+      <button mat-flat-button color="primary" type="button" (click)="openDialog()">
+        <mat-icon>key</mat-icon>
+        New permission
+      </button>
+    }
+  </div>
+
+  <mat-card class="glass-card">
+    <div class="table-toolbar">
+      <mat-form-field appearance="outline">
+        <mat-label>Search permissions</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="role:view">
+      </mat-form-field>
+    </div>
+
+    <div class="permissions-grid">
+      @for (permission of permissions; track permission._id) {
+        <mat-card class="permission-card">
+          <div>
+            <h3>{{ permission.name }}</h3>
+            <p>{{ permission.description }}</p>
+          </div>
+          <div>
+            @if (canEdit) {
+              <button mat-icon-button type="button" (click)="openDialog(permission)">
+                <mat-icon>edit</mat-icon>
+              </button>
+            }
+            @if (canDelete) {
+              <button mat-icon-button type="button" (click)="deletePermission(permission)">
+                <mat-icon>delete</mat-icon>
+              </button>
+            }
+          </div>
+        </mat-card>
+      }
+    </div>
+  </mat-card>
+</div>

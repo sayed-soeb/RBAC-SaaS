@@ -1,0 +1,27 @@
+<header class="topbar">
+  <button mat-icon-button type="button" (click)="toggleSidebar()">
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <div class="topbar__search">Control plane for users, roles, permissions, and profile policies.</div>
+
+  <button mat-icon-button type="button" (click)="toggleTheme()">
+    <mat-icon>{{ (darkMode$ | async) ? 'light_mode' : 'dark_mode' }}</mat-icon>
+  </button>
+
+  <button mat-button [matMenuTriggerFor]="profileMenu" type="button" class="topbar__profile">
+    <mat-icon>account_circle</mat-icon>
+    <span>{{ (currentUser$ | async)?.name }}</span>
+  </button>
+
+  <mat-menu #profileMenu="matMenu">
+    <button mat-menu-item routerLink="/settings">
+      <mat-icon>settings</mat-icon>
+      <span>Profile settings</span>
+    </button>
+    <button mat-menu-item (click)="logout()">
+      <mat-icon>logout</mat-icon>
+      <span>Logout</span>
+    </button>
+  </mat-menu>
+</header>

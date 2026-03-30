@@ -1,0 +1,49 @@
+<section class="auth-page">
+  <div class="auth-page__panel auth-page__panel--hero">
+    <span class="auth-page__eyebrow">Role-based onboarding</span>
+    <h1>Start with a secure default role and grow into enterprise access.</h1>
+    <p>New users are provisioned with baseline dashboard and settings permissions.</p>
+  </div>
+
+  <mat-card class="auth-card">
+    <div class="auth-card__header">
+      <h2>Create account</h2>
+      <p>Register a user account with secure validation.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Full name</mat-label>
+        <input matInput formControlName="name">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Confirm password</mat-label>
+        <input matInput type="password" formControlName="confirmPassword">
+      </mat-form-field>
+
+      @if (form.hasError('passwordMismatch') && form.touched) {
+        <p class="error-text">Passwords do not match.</p>
+      }
+
+      <button mat-flat-button color="primary" class="full-width" type="submit" [disabled]="isSubmitting">
+        Register
+      </button>
+
+      <p class="auth-card__footer">
+        Already have an account?
+        <a routerLink="/auth/login">Sign in</a>
+      </p>
+    </form>
+  </mat-card>
+</section>

@@ -1,0 +1,38 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h1>Command Center</h1>
+      <p class="page__subtitle">Track identity posture, manage roles, and audit access at scale.</p>
+    </div>
+    <mat-card class="welcome-card">
+      <span>Signed in as</span>
+      <strong>{{ (currentUser$ | async)?.name }}</strong>
+      <small>{{ (currentUser$ | async)?.role?.name }}</small>
+    </mat-card>
+  </div>
+
+  <div class="dashboard-grid">
+    @for (card of stats?.cards || []; track card.label) {
+      <app-stat-card
+        [label]="card.label"
+        [value]="card.value"
+        [trend]="card.trend"
+        [icon]="card.icon"
+      ></app-stat-card>
+    }
+  </div>
+
+  <div class="dashboard-panels">
+    <mat-card class="glass-card">
+      <h3>Access strategy</h3>
+      <p>
+        Route guards, UI hiding, and API authorization all resolve against the same permission map.
+      </p>
+    </mat-card>
+
+    <mat-card class="glass-card">
+      <h3>Security posture</h3>
+      <p>JWT access tokens rotate with refresh tokens while audit logs capture changes across entities.</p>
+    </mat-card>
+  </div>
+</div>

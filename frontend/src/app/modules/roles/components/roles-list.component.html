@@ -1,0 +1,54 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h1>Roles</h1>
+      <p class="page__subtitle">Design role bundles and map them to fine-grained permission scopes.</p>
+    </div>
+    @if (canCreate) {
+      <button mat-flat-button color="primary" type="button" (click)="openDialog()">
+        <mat-icon>add_moderator</mat-icon>
+        New role
+      </button>
+    }
+  </div>
+
+  <mat-card class="glass-card">
+    <div class="table-toolbar">
+      <mat-form-field appearance="outline">
+        <mat-label>Search roles</mat-label>
+        <input matInput [formControl]="searchControl" placeholder="Admin, Manager, User">
+      </mat-form-field>
+    </div>
+
+    <div class="roles-grid">
+      @for (role of roles; track role._id) {
+        <mat-card class="role-card">
+          <div class="role-card__header">
+            <div>
+              <h3>{{ role.name }}</h3>
+              <p>{{ role.description }}</p>
+            </div>
+            <div>
+              @if (canEdit) {
+                <button mat-icon-button type="button" (click)="openDialog(role)">
+                  <mat-icon>edit</mat-icon>
+                </button>
+              }
+              @if (canDelete) {
+                <button mat-icon-button type="button" (click)="deleteRole(role)">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              }
+            </div>
+          </div>
+
+          <div class="role-card__chips">
+            @for (permission of role.permissions; track permission._id) {
+              <mat-chip>{{ permission.name }}</mat-chip>
+            }
+          </div>
+        </mat-card>
+      }
+    </div>
+  </mat-card>
+</div>

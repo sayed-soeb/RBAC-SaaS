@@ -1,0 +1,29 @@
+<h2 mat-dialog-title>{{ data.role ? 'Edit role' : 'Create role' }}</h2>
+<mat-dialog-content>
+  <form [formGroup]="form" class="form-grid">
+    <mat-form-field appearance="outline">
+      <mat-label>Role name</mat-label>
+      <input matInput formControlName="name">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Description</mat-label>
+      <input matInput formControlName="description">
+    </mat-form-field>
+  </form>
+
+  <div class="permission-grid">
+    @for (permission of data.permissions; track permission._id) {
+      <mat-checkbox
+        [checked]="form.value.permissions?.includes(permission._id)"
+        (change)="togglePermission(permission._id, $event.checked)"
+      >
+        {{ permission.name }}
+      </mat-checkbox>
+    }
+  </div>
+</mat-dialog-content>
+<mat-dialog-actions align="end">
+  <button mat-button type="button" mat-dialog-close>Cancel</button>
+  <button mat-flat-button color="primary" type="button" (click)="submit()">Save</button>
+</mat-dialog-actions>

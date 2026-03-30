@@ -1,0 +1,12 @@
+.audit-cell {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.audit-cell small {
+  color: var(--color-text-muted);
+}
+
+table {
+  min-width: 980px;
+}

@@ -1,0 +1,48 @@
+<div class="page">
+  <div class="page__header">
+    <div>
+      <h1>Settings</h1>
+      <p class="page__subtitle">Manage profile details and rotate credentials securely.</p>
+    </div>
+  </div>
+
+  <div class="settings-grid">
+    <mat-card class="glass-card">
+      <h3>Profile</h3>
+      <form [formGroup]="profileForm" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Name</mat-label>
+          <input matInput formControlName="name">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" formControlName="email">
+        </mat-form-field>
+      </form>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="button" (click)="saveProfile()">Save profile</button>
+      </div>
+    </mat-card>
+
+    <mat-card class="glass-card">
+      <h3>Change password</h3>
+      <form [formGroup]="passwordForm" class="form-grid">
+        <mat-form-field appearance="outline">
+          <mat-label>Current password</mat-label>
+          <input matInput type="password" formControlName="currentPassword">
+        </mat-form-field>
+
+        <mat-form-field appearance="outline">
+          <mat-label>New password</mat-label>
+          <input matInput type="password" formControlName="newPassword">
+        </mat-form-field>
+      </form>
+
+      <div class="actions">
+        <button mat-flat-button color="primary" type="button" (click)="changePassword()">Update password</button>
+      </div>
+    </mat-card>
+  </div>
+</div>

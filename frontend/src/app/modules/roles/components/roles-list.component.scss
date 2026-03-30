@@ -1,0 +1,35 @@
+.roles-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.role-card {
+  border-radius: 22px;
+  padding: 1rem;
+  border: 1px solid var(--color-border);
+}
+
+.role-card__header {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.role-card__header p {
+  color: var(--color-text-muted);
+}
+
+.role-card__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+@media (max-width: 840px) {
+  .roles-grid {
+    grid-template-columns: 1fr;
+  }
+}

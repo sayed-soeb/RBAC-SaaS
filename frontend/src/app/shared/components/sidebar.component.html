@@ -1,0 +1,27 @@
+<aside class="sidebar" [class.sidebar--collapsed]="collapsed$ | async">
+  <div class="sidebar__brand">
+    <div class="sidebar__mark">R</div>
+    @if (!(collapsed$ | async)) {
+      <div>
+        <strong>RBAC HQ</strong>
+        <small>Enterprise Control</small>
+      </div>
+    }
+  </div>
+
+  <nav class="sidebar__nav">
+    @for (item of menuItems | async; track item.route) {
+      <a
+        matRipple
+        class="sidebar__link"
+        routerLink="{{ item.route }}"
+        routerLinkActive="sidebar__link--active"
+      >
+        <mat-icon>{{ item.icon }}</mat-icon>
+        @if (!(collapsed$ | async)) {
+          <span>{{ item.label }}</span>
+        }
+      </a>
+    }
+  </nav>
+</aside>

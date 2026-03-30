@@ -1,0 +1,38 @@
+<section class="auth-page">
+  <div class="auth-page__panel auth-page__panel--hero">
+    <span class="auth-page__eyebrow">Enterprise RBAC SaaS</span>
+    <h1>Control access across teams, roles, and permissions.</h1>
+    <p>
+      Secure onboarding, least-privilege access, and a clean admin control plane built for
+      operations teams.
+    </p>
+  </div>
+
+  <mat-card class="auth-card">
+    <div class="auth-card__header">
+      <h2>Sign in</h2>
+      <p>Use the seeded admin account or an existing workspace user.</p>
+    </div>
+
+    <form [formGroup]="form" (ngSubmit)="submit()" class="auth-form">
+      <mat-form-field appearance="outline">
+        <mat-label>Email</mat-label>
+        <input matInput type="email" formControlName="email">
+      </mat-form-field>
+
+      <mat-form-field appearance="outline">
+        <mat-label>Password</mat-label>
+        <input matInput type="password" formControlName="password">
+      </mat-form-field>
+
+      <button mat-flat-button color="primary" class="full-width" type="submit" [disabled]="isSubmitting">
+        Sign in
+      </button>
+
+      <p class="auth-card__footer">
+        Need an account?
+        <a routerLink="/auth/register">Create one</a>
+      </p>
+    </form>
+  </mat-card>
+</section>

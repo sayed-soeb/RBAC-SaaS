@@ -1,0 +1,39 @@
+.stat-card {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  border-radius: 20px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(242, 246, 252, 0.96));
+}
+
+.stat-card__icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #143b6b, #2f8dbf);
+  color: #fff;
+}
+
+.stat-card__content {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.stat-card__label {
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.stat-card__value {
+  font-size: 1.85rem;
+  font-family: var(--font-display);
+}
+
+.stat-card__trend {
+  color: #0e9f6e;
+  font-weight: 700;
+}

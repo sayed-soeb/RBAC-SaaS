@@ -1,0 +1,32 @@
+.topbar {
+  min-height: 76px;
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.5rem;
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1px solid rgba(20, 59, 107, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.topbar__search {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+}
+
+.topbar__profile {
+  border-radius: 999px;
+  background: rgba(20, 59, 107, 0.08);
+}
+
+@media (max-width: 720px) {
+  .topbar {
+    grid-template-columns: auto auto auto;
+  }
+
+  .topbar__search {
+    display: none;
+  }
+}
